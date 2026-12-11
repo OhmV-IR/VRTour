@@ -37,9 +37,11 @@ pipeline {
       matrix {
         axes {
           axis {
-            // Unity -buildTarget names. Remove the platforms this project doesn't ship.
+            // Unity -buildTarget names.
+            // Win64 for the headset tour and WebGL for the web version (see the webBuild
+            // branch). No Linux64: the Vive Input Utility back ends are Windows only.
             name 'TARGET'
-            values 'Linux64', 'Win64', 'WebGL'
+            values 'Win64', 'WebGL'
           }
           axis {
             // Add 'Development' to also build development players
